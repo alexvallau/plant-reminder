@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    container_name: plant-reminder
+    ports:
+      - "8080:8080"      # accès depuis ton navigateur → localhost:8080
+    volumes:
+      - ./data:/app/data # persiste la BDD SQLite et les photos sur ta machine
+    restart: unless-stopped
